@@ -10,9 +10,7 @@ import java.sql.SQLException;
 import koneksi.koneksi;
 import project_oop.controller.c_user;
 import com.formdev.flatlaf.FlatLightLaf;
-import project_oop.controller.c_kategori_produk;
-import project_oop.controller.c_produk;
-import project_oop.controller.c_topup;
+import project_oop.controller.c_dashboard;
 /**
  *
  * @author Lorem Ipsum25
@@ -30,8 +28,7 @@ public class Project_oop {
 
         java.awt.EventQueue.invokeLater(() -> {
             try {
-//                new c_kategori_produk(); // panggil controller utama kamu
-                new c_topup();
+                new c_user();
             } catch (Exception e) {
                 e.printStackTrace();
             }

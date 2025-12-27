@@ -39,6 +39,7 @@ public class login extends javax.swing.JFrame {
         btn_login = new javax.swing.JButton();
         label_info = new javax.swing.JLabel();
         password_form = new javax.swing.JPasswordField();
+        btn_register_link = new javax.swing.JButton();
         back = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -48,13 +49,17 @@ public class login extends javax.swing.JFrame {
         setPreferredSize(new java.awt.Dimension(1280, 800));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        username_form.setBackground(new java.awt.Color(206, 249, 250));
         username_form.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 18)); // NOI18N
         username_form.setBorder(null);
-        username_form.setOpaque(false);
-        getContentPane().add(username_form, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 360, 360, 40));
+        username_form.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                username_formActionPerformed(evt);
+            }
+        });
+        getContentPane().add(username_form, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 335, 300, 40));
 
-        btn_login.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/button_login.png"))); // NOI18N
-        btn_login.setText("Login");
+        btn_login.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/hover_button_login_game.png"))); // NOI18N
         btn_login.setBorder(null);
         btn_login.setBorderPainted(false);
         btn_login.setContentAreaFilled(false);
@@ -63,25 +68,35 @@ public class login extends javax.swing.JFrame {
         btn_login.setMaximumSize(new java.awt.Dimension(0, 0));
         btn_login.setMinimumSize(new java.awt.Dimension(0, 0));
         btn_login.setPreferredSize(new java.awt.Dimension(0, 0));
-        btn_login.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/image/use_hover_btn_login.png"))); // NOI18N
+        btn_login.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/image/btnLoginTopup.png"))); // NOI18N
         btn_login.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
-        getContentPane().add(btn_login, new org.netbeans.lib.awtextra.AbsoluteConstraints(1040, 580, 150, 70));
+        btn_login.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btn_loginActionPerformed(evt);
+            }
+        });
+        getContentPane().add(btn_login, new org.netbeans.lib.awtextra.AbsoluteConstraints(492, 444, 150, 70));
 
         label_info.setForeground(new java.awt.Color(255, 0, 51));
         getContentPane().add(label_info, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 530, 370, 20));
 
+        password_form.setBackground(new java.awt.Color(206, 249, 250));
         password_form.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
         password_form.setBorder(null);
-        password_form.setOpaque(false);
         password_form.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 password_formActionPerformed(evt);
             }
         });
-        getContentPane().add(password_form, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 470, 360, 40));
+        getContentPane().add(password_form, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 410, 300, 40));
+
+        btn_register_link.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/btnRegisterOtomatis.png"))); // NOI18N
+        btn_register_link.setContentAreaFilled(false);
+        btn_register_link.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/image/btnHoverRegisterOtomatis.png"))); // NOI18N
+        getContentPane().add(btn_register_link, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 520, -1, -1));
 
         back.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
-        back.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/use_bak.png"))); // NOI18N
+        back.setIcon(new javax.swing.ImageIcon(getClass().getResource("/image/Background_login_topup.png"))); // NOI18N
         getContentPane().add(back, new org.netbeans.lib.awtextra.AbsoluteConstraints(-430, -60, 1710, 926));
 
         pack();
@@ -90,6 +105,14 @@ public class login extends javax.swing.JFrame {
     private void password_formActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_password_formActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_password_formActionPerformed
+
+    private void username_formActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_username_formActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_username_formActionPerformed
+
+    private void btn_loginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_loginActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btn_loginActionPerformed
 
     public JButton login_btn() {
         return btn_login;
@@ -105,6 +128,10 @@ public class login extends javax.swing.JFrame {
 
     public JLabel label_info() {
         return label_info;
+    }
+    
+    public JButton getBtnRegisterLink () {
+        return btn_register_link;
     }
 
     /**
@@ -145,6 +172,7 @@ public class login extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel back;
     private javax.swing.JButton btn_login;
+    private javax.swing.JButton btn_register_link;
     private javax.swing.JLabel label_info;
     private javax.swing.JPasswordField password_form;
     private javax.swing.JTextField username_form;

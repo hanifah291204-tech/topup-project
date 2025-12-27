@@ -405,7 +405,7 @@ public class ModernTable {
                     JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
                     topPanel.setOpaque(false);
 
-                    JLabel lblAsli = new JLabel("<html><strike>" + hargaAsli + "</strike></html>");
+                    JLabel lblAsli = new JLabel("<html><strike>Rp. " + formatRupiah(hargaAsli) + "</strike></html>");
                     lblAsli.setFont(new Font("Segoe UI", Font.PLAIN, 11));
                     lblAsli.setForeground(new Color(148, 163, 184));
                     topPanel.add(lblAsli);
@@ -419,19 +419,30 @@ public class ModernTable {
                     add(topPanel);
                     add(Box.createVerticalStrut(4));
 
-                    JLabel lblDiskon = new JLabel(hargaDiskon);
+                    JLabel lblDiskon = new JLabel("Rp. " + formatRupiah(hargaDiskon));
                     lblDiskon.setFont(new Font("Segoe UI", Font.BOLD, 16));
                     lblDiskon.setForeground(new Color(220, 38, 38));
                     lblDiskon.setAlignmentX(Component.LEFT_ALIGNMENT);
                     add(lblDiskon);
                 } else {
                     add(Box.createVerticalStrut(10));
-                    JLabel lblNormal = new JLabel(!hargaAsli.isEmpty() ? hargaAsli : "Rp 0");
+                    JLabel lblNormal = new JLabel(
+                            !hargaAsli.isEmpty() ? "Rp. " + formatRupiah(hargaAsli) : "Rp. 0"
+                    );
                     lblNormal.setFont(new Font("Segoe UI", Font.BOLD, 16));
                     lblNormal.setForeground(new Color(15, 23, 42));
                     lblNormal.setAlignmentX(Component.LEFT_ALIGNMENT);
                     add(lblNormal);
                 }
+            }
+        }
+
+        private String formatRupiah(String value) {
+            try {
+                long angka = Long.parseLong(value);
+                return String.format("%,d", angka).replace(',', '.');
+            } catch (NumberFormatException e) {
+                return value;
             }
         }
 

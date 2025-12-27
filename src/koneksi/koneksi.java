@@ -7,12 +7,13 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class koneksi implements AutoCloseable {
+
     private Connection con;
 
     public koneksi() throws SQLException {
         String host = "localhost";
         String port = "5433";
-        String db = "penjualan";
+        String db = "topup";
         String username = "postgres";
         String pass = "12345";
 
